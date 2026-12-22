@@ -1,0 +1,50 @@
+{
+  "hog": {
+    "feature_set": "hog",
+    "kernel": "rbf",
+    "C": 10,
+    "gamma": "scale",
+    "mean_cv_accuracy": 0.759320848113467,
+    "std_cv_accuracy": 0.02655756213912106,
+    "accuracies": [
+      0.7820299500831946,
+      0.7683333333333333,
+      0.7866666666666666,
+      0.7445742904841403,
+      0.715
+    ],
+    "mean_fit_seconds": 5.58
+  },
+  "hog_pca100": {
+    "feature_set": "hog_pca100",
+    "kernel": "rbf",
+    "C": 10,
+    "gamma": "scale",
+    "mean_cv_accuracy": 0.778323088860432,
+    "std_cv_accuracy": 0.020220404450664465,
+    "accuracies": [
+      0.7953410981697171,
+      0.795,
+      0.7916666666666666,
+      0.7646076794657763,
+      0.745
+    ],
+    "mean_fit_seconds": 0.712
+  },
+  "hog_pca300": {
+    "feature_set": "hog_pca300",
+    "kernel": "rbf",
+    "C": 10,
+    "gamma": "scale",
+    "mean_cv_accuracy": 0.7653219666350924,
+    "std_cv_accuracy": 0.023451088000457188,
+    "accuracies": [
+      0.7870216306156406,
+      0.77,
+      0.79,
+      0.7529215358931552,
+      0.7266666666666667
+    ],
+    "mean_fit_seconds": 1.278
+  }
+}

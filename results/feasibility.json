@@ -1,0 +1,41 @@
+{
+  "load_full_hog": {
+    "rows": 34483,
+    "dims": 1764,
+    "seconds": 0.0,
+    "peak_mb": 207.0
+  },
+  "scale_full_hog": {
+    "seconds": 0.7,
+    "peak_mb": 954.0
+  },
+  "pca300_full_fit": {
+    "seconds": 4.6,
+    "explained": 0.853291392326355,
+    "peak_mb": 1027.0
+  },
+  "knn1_predict": {
+    "fit_rows": 34483,
+    "rows_timed": 500,
+    "seconds_per_500": 1.24,
+    "estimated_seconds_all_val": 21.3,
+    "peak_mb": 870.0
+  },
+  "kmeans_full_fit": {
+    "fit_rows": 34483,
+    "n_init": 1,
+    "seconds": 10.3,
+    "inertia": 49562180.0,
+    "peak_mb": 897.0
+  },
+  "sgd_hinge_full_fit": {
+    "fit_rows": 34483,
+    "seconds": 37.8,
+    "peak_mb": 430.0
+  },
+  "sgd_hinge_full_val": {
+    "accuracy": 0.7983842641376888,
+    "predict_seconds": 0.0
+  },
+  "svc_rbf_7000_fit_seconds": 40.3
+}

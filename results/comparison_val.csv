@@ -1,0 +1,12 @@
+model,feature_set,eval_split,eval_rows,train_rows,accuracy,macro_f1,fit_seconds,predict_seconds,params,tuning_cv_accuracy,train_mode,inertia,silhouette_on_fit_sample,silhouette_sample_rows,n_clusters,mapped_clusters,model_label,run_id,val_rows_sharing_md5_with_train
+kmeans,pixels,val,8541,5001,0.11474066268586816,0.10591097173843228,7.8,0.1,,,subset,5994184.5,0.051075708121061325,2000.0,32.0,32.0,"KMeans (baseline, 32 clusters)",ARASL-M3-6-R1-20261210T2134,474
+knn,pixels,val,8541,5001,0.5977051867462826,0.605238447252414,0.0,7.2,"{'k': 5, 'metric': 'euclidean', 'algorithm': 'brute'}",,subset,,,,,,"KNN (baseline, k=5)",ARASL-M3-6-R1-20261210T2134,474
+kmeans,hog,val,8541,5001,0.19494204425711276,0.19880978894381923,3.3,0.0,,,subset,7175819.0,0.02344406209886074,2000.0,32.0,32.0,"KMeans (baseline, 32 clusters)",ARASL-M3-6-R1-20261210T2134,474
+knn,hog,val,8541,5001,0.7269640557311791,0.729613782854246,0.0,3.0,"{'k': 5, 'metric': 'euclidean', 'algorithm': 'brute'}",,subset,,,,,,"KNN (baseline, k=5)",ARASL-M3-6-R1-20261210T2134,474
+svm_rbf,hog,val,8541,5001,0.8796393864887015,0.8794398442489817,21.3,59.4,"{'kernel': 'rbf', 'C': 10, 'gamma': 'scale'}",0.759320848113467,subset,,,,,,"SVM (rbf, tuned)",ARASL-M3-6-R1-20261210T2134,474
+kmeans,hog_pca100,val,8541,5001,0.17386722866174922,0.16933005438774285,0.2,0.0,,,subset,4109580.0,0.04977678880095482,2000.0,32.0,32.0,"KMeans (baseline, 32 clusters)",ARASL-M3-6-R1-20261210T2134,474
+knn,hog_pca100,val,8541,5001,0.7232174218475589,0.7270208502845421,0.0,0.3,"{'k': 5, 'metric': 'euclidean', 'algorithm': 'brute'}",,subset,,,,,,"KNN (baseline, k=5)",ARASL-M3-6-R1-20261210T2134,474
+svm_rbf,hog_pca100,val,8541,5001,0.8883034773445733,0.8883432167290295,1.2,4.1,"{'kernel': 'rbf', 'C': 10, 'gamma': 'scale'}",0.778323088860432,subset,,,,,,"SVM (rbf, tuned)",ARASL-M3-6-R1-20261210T2134,474
+kmeans,hog_pca300,val,8541,5001,0.18932209343168246,0.19006448998750747,0.5,0.0,,,subset,5962672.0,0.03322424367070198,2000.0,32.0,32.0,"KMeans (baseline, 32 clusters)",ARASL-M3-6-R1-20261210T2134,474
+knn,hog_pca300,val,8541,5001,0.7220465987589275,0.7253605918171908,0.0,0.6,"{'k': 5, 'metric': 'euclidean', 'algorithm': 'brute'}",,subset,,,,,,"KNN (baseline, k=5)",ARASL-M3-6-R1-20261210T2134,474
+svm_rbf,hog_pca300,val,8541,5001,0.8824493619014167,0.8822409977337539,3.5,8.7,"{'kernel': 'rbf', 'C': 10, 'gamma': 'scale'}",0.7653219666350924,subset,,,,,,"SVM (rbf, tuned)",ARASL-M3-6-R1-20261210T2134,474

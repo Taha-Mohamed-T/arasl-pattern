@@ -1,0 +1,67 @@
+{
+  "model": "SVC(rbf, C=10, gamma=scale) on StandardScaler+PCA(100) of HOG",
+  "serialization": "numpy .npz, plain arrays, allow_pickle=False",
+  "img_size": [
+    64,
+    64
+  ],
+  "hog_params": {
+    "orientations": 9,
+    "pixels_per_cell": [
+      8,
+      8
+    ],
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "block_norm": "L2-Hys"
+  },
+  "classes": [
+    "ain",
+    "al",
+    "aleff",
+    "bb",
+    "dal",
+    "dha",
+    "dhad",
+    "fa",
+    "gaaf",
+    "ghain",
+    "ha",
+    "haa",
+    "jeem",
+    "kaaf",
+    "khaa",
+    "la",
+    "laam",
+    "meem",
+    "nun",
+    "ra",
+    "saad",
+    "seen",
+    "sheen",
+    "ta",
+    "taa",
+    "thaa",
+    "thal",
+    "toot",
+    "waw",
+    "ya",
+    "yaa",
+    "zay"
+  ],
+  "train_rows": 5001,
+  "trained_on": "fit",
+  "val_rows": 8541,
+  "val_accuracy": 0.8877180658002576,
+  "recorded_val_accuracy": 0.8877180658002576,
+  "run_id": "ARASL-M3-6-R1-20261210T2134",
+  "seed": 42,
+  "probability": true,
+  "preprocess": "PIL grayscale, resize 64x64, uint8",
+  "index_csv": "arasl_index_v2.csv",
+  "data_root": "/downloads/arasl/data/ArASL_Database_54K_Final",
+  "sklearn_version": "1.7.2",
+  "numpy_version": "2.2.6"
+}

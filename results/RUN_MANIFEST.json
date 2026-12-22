@@ -1,0 +1,114 @@
+{
+  "run_id": "ARASL-M3-6-R1-20261210T2134",
+  "created_utc": "2026-12-10T20:45:01+00:00",
+  "purpose": "Members 3-6 evaluation run: SVM tuning, KNN/SVM/KMeans comparison, figures",
+  "index_csv": "arasl_index_v2.csv",
+  "index_sha256": "a3e01fe8ce21609dc51db63504e70a3cd092f3c9149f01a06f4645bbedfe7be0",
+  "data_root": "data/ArASL_Database_54K_Final",
+  "split_counts_from_index": {
+    "fit": 34483,
+    "test": 10853,
+    "val": 8541,
+    "excluded": 172
+  },
+  "n_classes": 32,
+  "sampling": {
+    "function": "arasl_core.grouped_stratified_sample(labels, n_total, seed)",
+    "method": "for each class in sorted order, rows are shuffled with numpy RandomState(seed); rows are taken in that order until the class quota n_total*class_share is met, skipping any row whose md5 was already taken, so the result contains no two rows with the same md5; the final list is sorted by row index",
+    "grouping_rule": "md5 (content hash of the preprocessed 64x64 uint8 array, as stored in the v2 index)",
+    "seed": 42,
+    "tune_rows_requested": 3000,
+    "tune_rows_actual": 3000,
+    "train_rows_requested": 5000,
+    "train_rows_actual": 5001,
+    "ids_stored_at": [
+      "results/run_ids/tune_rows.csv",
+      "results/run_ids/train_rows.csv"
+    ],
+    "full_data_mode": "set TRAIN_ROWS = None and TUNE_ROWS = None in arasl_core.py to use every fit row"
+  },
+  "cv": {
+    "splitter": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
+    "groups": "md5",
+    "data": "tuning rows only (fit split)",
+    "transformers_fitted_inside_fold": [
+      "StandardScaler",
+      "PCA"
+    ]
+  },
+  "feature_spec": {
+    "img_size": [
+      64,
+      64
+    ],
+    "preprocess": "PIL grayscale, resize 64x64, uint8",
+    "hog": {
+      "orientations": 9,
+      "pixels_per_cell": [
+        8,
+        8
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys"
+    },
+    "hog_dim": 1764,
+    "pixel_dim": 4096
+  },
+  "evaluation": {
+    "eval_split": "val",
+    "eval_rows": 8541,
+    "test_split_touched": false,
+    "test_note": "embargoed until 15 Dec 2026 by instruction; no test image was opened"
+  },
+  "val_overlap": {
+    "train_rows_used": 5001,
+    "train_distinct_md5": 5001,
+    "val_rows_sharing_md5_with_train_rows": 474,
+    "val_distinct_md5_shared": 143,
+    "val_rows_total": 8541,
+    "val_fraction_sharing_md5": 0.0555,
+    "val_rows_shared_by_class": {
+      "haa": 50,
+      "thal": 33,
+      "ta": 32,
+      "waw": 31,
+      "sheen": 27,
+      "saad": 23,
+      "kaaf": 23,
+      "jeem": 23,
+      "khaa": 21,
+      "fa": 20,
+      "laam": 19,
+      "toot": 17,
+      "la": 17,
+      "taa": 16,
+      "ghain": 15,
+      "meem": 15,
+      "nun": 14,
+      "ya": 14,
+      "thaa": 13,
+      "gaaf": 11,
+      "ha": 10,
+      "ra": 9,
+      "dhad": 7,
+      "zay": 6,
+      "seen": 5,
+      "dha": 3
+    }
+  },
+  "library_versions": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "scikit-image": "0.25.2"
+  },
+  "known_limitations": [
+    "comparison models trained on a grouped subset of fit, not on all fit rows",
+    "val shares md5 hashes with the training rows (count above); grouped CV prevents a hash spanning folds, it does not make val independent of the training rows",
+    "the v2 split is per image, not per signer"
+  ]
+}

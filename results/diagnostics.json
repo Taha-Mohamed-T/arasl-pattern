@@ -1,0 +1,151 @@
+{
+  "per_fold_C10_vs_C100": {
+    "hog|gamma=scale|C=10": [
+      0.7820299500831946,
+      0.7683333333333333,
+      0.7866666666666666,
+      0.7445742904841403,
+      0.715
+    ],
+    "hog|gamma=scale|C=100": [
+      0.7820299500831946,
+      0.7683333333333333,
+      0.7866666666666666,
+      0.7445742904841403,
+      0.715
+    ],
+    "hog|gamma=0.001|C=10": [
+      0.7637271214642263,
+      0.755,
+      0.7566666666666667,
+      0.7262103505843072,
+      0.6916666666666667
+    ],
+    "hog|gamma=0.001|C=100": [
+      0.7637271214642263,
+      0.755,
+      0.7566666666666667,
+      0.7262103505843072,
+      0.6916666666666667
+    ],
+    "hog_pca100|gamma=scale|C=10": [
+      0.7953410981697171,
+      0.795,
+      0.7916666666666666,
+      0.7646076794657763,
+      0.745
+    ],
+    "hog_pca100|gamma=scale|C=100": [
+      0.7953410981697171,
+      0.795,
+      0.7916666666666666,
+      0.7646076794657763,
+      0.745
+    ],
+    "hog_pca100|gamma=0.001|C=10": [
+      0.7936772046589018,
+      0.795,
+      0.7966666666666666,
+      0.7612687813021702,
+      0.7366666666666667
+    ],
+    "hog_pca100|gamma=0.001|C=100": [
+      0.7936772046589018,
+      0.795,
+      0.7966666666666666,
+      0.7612687813021702,
+      0.7366666666666667
+    ],
+    "hog_pca300|gamma=scale|C=10": [
+      0.7870216306156406,
+      0.77,
+      0.79,
+      0.7529215358931552,
+      0.7266666666666667
+    ],
+    "hog_pca300|gamma=scale|C=100": [
+      0.7870216306156406,
+      0.77,
+      0.79,
+      0.7529215358931552,
+      0.7266666666666667
+    ],
+    "hog_pca300|gamma=0.001|C=10": [
+      0.7803660565723793,
+      0.765,
+      0.785,
+      0.7445742904841403,
+      0.7133333333333334
+    ],
+    "hog_pca300|gamma=0.001|C=100": [
+      0.7803660565723793,
+      0.765,
+      0.785,
+      0.7445742904841403,
+      0.7133333333333334
+    ]
+  },
+  "per_fold_identical": {
+    "hog|gamma=scale|C=100": true,
+    "hog|gamma=0.001|C=100": true,
+    "hog_pca100|gamma=scale|C=100": true,
+    "hog_pca100|gamma=0.001|C=100": true,
+    "hog_pca300|gamma=scale|C=100": true,
+    "hog_pca300|gamma=0.001|C=100": true
+  },
+  "C_plateau_probe": {
+    "1": {
+      "accuracy": 0.7454242928452579,
+      "n_support": 2397,
+      "n_train": 2399,
+      "support_fraction": 0.9991663192997082,
+      "dual_coef_at_bound_fraction": 0.09598019029162798,
+      "fit_seconds": 6.6
+    },
+    "10": {
+      "accuracy": 0.7820299500831946,
+      "n_support": 2396,
+      "n_train": 2399,
+      "support_fraction": 0.9987494789495623,
+      "dual_coef_at_bound_fraction": 0.0,
+      "fit_seconds": 6.9
+    },
+    "100": {
+      "accuracy": 0.7820299500831946,
+      "n_support": 2396,
+      "n_train": 2399,
+      "support_fraction": 0.9987494789495623,
+      "dual_coef_at_bound_fraction": 0.0,
+      "fit_seconds": 7.0
+    },
+    "1000": {
+      "accuracy": 0.7820299500831946,
+      "n_support": 2396,
+      "n_train": 2399,
+      "support_fraction": 0.9987494789495623,
+      "dual_coef_at_bound_fraction": 0.0,
+      "fit_seconds": 7.2
+    },
+    "predictions_identical": {
+      "C10_vs_C100": true,
+      "C10_vs_C1000": true,
+      "C1_vs_C10": false
+    }
+  },
+  "why_cv_below_val": {
+    "val_eval_chosen_model": {
+      "val_accuracy_all": 0.8877180658002576,
+      "val_rows_sharing_md5": 474,
+      "accuracy_on_shared_rows": 1.0,
+      "val_rows_clean": 8067,
+      "accuracy_on_clean_rows": 0.881120614850626
+    },
+    "same_size_two_eval_sets": {
+      "train_rows": 2399,
+      "accuracy_on_cv_fold_rows": 0.7953410981697171,
+      "accuracy_on_full_val": 0.7897201732818171,
+      "cv_fold_rows": 601
+    },
+    "note": "candidate causes: training size, evaluation set composition, val rows sharing an md5 with the training rows, and class mix. The two runs below separate the first two."
+  }
+}

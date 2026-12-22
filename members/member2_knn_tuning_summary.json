@@ -1,0 +1,112 @@
+{
+  "source": "Member 2's knn_tuning.ipynb cell outputs (CV grid, PCA-dimension sweep, val check, confusion list) and member2_KNN_TUNING_RESULTS.md",
+  "run_note": "Member 2's own run. Read with the member's own copy of the index, not the shipped arasl_index_v2.csv.",
+  "index_snapshot": {
+    "fit": 34543,
+    "val": 8552,
+    "note": "Their notebook prints fit 34,543 and val 8,552 rows. The shipped arasl_index_v2.csv holds fit 34,483 and val 8,541, so their figures and the bundle's figures come from different index snapshots and are kept apart."
+  },
+  "grid": {
+    "settings": 72,
+    "k_max": 31,
+    "metrics": [
+      "euclidean",
+      "manhattan",
+      "cosine",
+      "chebyshev"
+    ],
+    "weights": [
+      "uniform",
+      "distance"
+    ],
+    "cv": "StratifiedGroupKFold(n_splits=5), groups = image hash, inside fit"
+  },
+  "cv_and_val": [
+    {
+      "Setting": "Default (euclidean, k=5, uniform)",
+      "CV accuracy": "87.42 ± 0.62%",
+      "Val accuracy": "92.40%",
+      "Val macro-F1": "92.49%",
+      "Val without duplicate copies": "93.10%"
+    },
+    {
+      "Setting": "Tuned (euclidean, k=1)",
+      "CV accuracy": "88.86 ± 0.38%",
+      "Val accuracy": "95.14%",
+      "Val macro-F1": "95.20%",
+      "Val without duplicate copies": "94.79%"
+    }
+  ],
+  "distance": [
+    {
+      "Distance": "euclidean",
+      "Best CV accuracy": "88.86%",
+      "Best setting": "k=1"
+    },
+    {
+      "Distance": "cosine",
+      "Best CV accuracy": "88.49%",
+      "Best setting": "k=1"
+    },
+    {
+      "Distance": "manhattan",
+      "Best CV accuracy": "88.39%",
+      "Best setting": "k=1"
+    },
+    {
+      "Distance": "chebyshev",
+      "Best CV accuracy": "88.28%",
+      "Best setting": "k=1"
+    }
+  ],
+  "pca_dims": [
+    {
+      "PCA components": 25,
+      "CV accuracy": "88.60 ± 0.36%"
+    },
+    {
+      "PCA components": 50,
+      "CV accuracy": "89.14 ± 0.21%"
+    },
+    {
+      "PCA components": 100,
+      "CV accuracy": "88.98 ± 0.35%"
+    },
+    {
+      "PCA components": 200,
+      "CV accuracy": "88.91 ± 0.37%"
+    },
+    {
+      "PCA components": 300,
+      "CV accuracy": "88.87 ± 0.37%"
+    }
+  ],
+  "top_confusions": [
+    {
+      "True": "ain",
+      "Predicted": "ghain",
+      "Images": 26
+    },
+    {
+      "True": "dal",
+      "Predicted": "thal",
+      "Images": 23
+    },
+    {
+      "True": "aleff",
+      "Predicted": "laam",
+      "Images": 20
+    },
+    {
+      "True": "aleff",
+      "Predicted": "seen",
+      "Images": 20
+    },
+    {
+      "True": "ta",
+      "Predicted": "dha",
+      "Images": 14
+    }
+  ],
+  "overlap_note": "9.0% of their val images (766 of 8,552) have a byte-identical copy in fit."
+}
